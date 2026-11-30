@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Econ Cheatsheet</title>
+<meta name="description" content="Offline searchable cheatsheet: financial literacy, money, financial crises">
+<meta name="theme-color" content="#1f4e79">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Econ Cheat">
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--fg:#1b1f24;--mut:#5d6671;--line:#dde1e6;--acc:#1f4e79;--mark:#ffe58a;--chip:#e8edf3}
+@media (prefers-color-scheme:dark){:root{--bg:#111418;--card:#1b2027;--fg:#e6e9ed;--mut:#9aa4af;--line:#2c333c;--acc:#7fb2e5;--mark:#806a00;--chip:#252c35}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 16px 8px;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:8px;align-items:center;max-width:860px;margin:0 auto}
+.title{font-weight:700;font-size:15px;color:var(--acc);flex:1}
+#status{font-size:12px}#status.on{color:#2e9b4f}#status.off{color:#d08a00}
+#ready{font-size:12px;color:var(--mut)}
+.search{position:relative;flex:1}
+#q{width:100%;font-size:17px;padding:12px 40px 12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);outline:none}
+#q:focus{border-color:var(--acc)}
+#clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--mut);font-size:20px;padding:6px 8px;cursor:pointer}
+#expand{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:11px 10px;font-size:13px;cursor:pointer;white-space:nowrap}
+#chips{display:flex;gap:6px;overflow-x:auto;max-width:860px;margin:8px auto 0;padding-bottom:2px;scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;background:var(--chip);color:var(--fg);padding:6px 11px;border-radius:999px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--acc);color:#fff}
+@media (prefers-color-scheme:dark){.chip.on{color:#0d1117}}
+main{max-width:860px;margin:0 auto;padding:10px 16px 60px}
+#info{color:var(--mut);font-size:13px;margin:4px 2px 10px}
+h3.group{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:18px 2px 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 8px;overflow:hidden}
+.card header{display:flex;gap:8px;align-items:baseline;padding:11px 12px;cursor:pointer;flex-wrap:wrap}
+.card h2{font-size:15.5px;margin:0;flex:1 1 200px;line-height:1.35}
+.badge{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;color:#fff;flex:none}
+.b-C0{background:#6b7280}.b-C1{background:#2563eb}.b-C2{background:#059669}.b-C3{background:#dc2626}.b-X{background:#9333ea}.b-S{background:#d97706}.b-G{background:#0891b2}
+.pg{font-size:11px;color:var(--mut);flex:none}
+.chev{color:var(--mut);transition:transform .15s;flex:none}
+.card.open .chev{transform:rotate(180deg)}
+.body{display:none;padding:0 14px 12px;border-top:1px solid var(--line)}
+.card.open .body{display:block}
+.body p,.body ul,.body ol{margin:10px 0}
+.body ul,.body ol{padding-left:20px}
+.body li{margin:3px 0}
+.body table{border-collapse:collapse;font-size:14px;margin:10px 0;display:block;overflow-x:auto}
+.body th,.body td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.body th{background:var(--chip)}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="row"><span class="title">📚 Econ Cheatsheet — CEI II</span><span id="ready"></span><span id="status"></span></div>
+  <div class="row" style="margin-top:8px">
+    <div class="search">
+      <input id="q" type="search" placeholder="Type a word or question… (e.g. moral hazard, M=kPY, 1929)" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+      <button id="clear" aria-label="Clear">×</button>
+    </div>
+    <button id="expand" title="Open / close all">⇕ all</button>
+  </div>
+  <div id="chips"></div>
+</div>
+<main>
+  <div id="info"></div>
+  <div id="results"></div>
+</main>
+<footer>Ch.1 Financial literacy · Ch.2 Money · Ch.3 Financial crises · "Extra" = beyond slides (presentation topics). Press / to search.</footer>
+<script src="data1.js"></script>
+<script src="data2.js"></script>
+<script src="data3.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
