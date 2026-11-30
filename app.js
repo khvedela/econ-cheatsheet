@@ -160,8 +160,8 @@
   function card(e, open) {
     var el = document.createElement('article');
     el.className = 'card' + (open ? ' open' : '');
-    el.innerHTML = '<header><span class="badge b-' + e.c + '">' + SHORT[e.c] + '</span><h2>' + esc(e.t) + '</h2>' +
-      (e.p ? '<span class="pg">' + esc(e.p) + '</span>' : '') + '<span class="chev">▾</span></header><div class="body">' + e.b + '</div>';
+    el.innerHTML = '<header><span class="dot d-' + e.c + '" title="' + SHORT[e.c] + '"></span><h2>' + esc(e.t) + '</h2>' +
+      (e.p ? '<span class="pg">' + esc(e.p) + '</span>' : '') + '<span class="chev">›</span></header><div class="body">' + e.b + '</div>';
     el.querySelector('header').onclick = function () { el.classList.toggle('open'); };
     return el;
   }
@@ -198,7 +198,7 @@
       $res.appendChild(h);
       groups[c].forEach(function (e) { $res.appendChild(card(e, false)); n++; });
     });
-    $info.textContent = n + ' topics — type a word or a question above, or tap a title to open it.';
+    $info.textContent = n + ' topics. Search below, or tap a title.';
   }
 
   function run() {
@@ -206,6 +206,7 @@
     if (!q) { browse(); return; }
     var r = search(q, course);
     $res.innerHTML = '';
+    window.scrollTo(0, 0);
     if (!r.length) {
       $info.textContent = 'No match for "' + q + '"' + (course !== 'all' ? ' in ' + COURSES[course] + ' — tap All.' : '. Try fewer or other words.');
       return;
@@ -231,16 +232,20 @@
   };
   document.addEventListener('keydown', function (ev) { if (ev.key === '/' && document.activeElement !== $q) { ev.preventDefault(); $q.focus(); } });
 
+  var $top = document.getElementById('top');
+  $top.onclick = function () { window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  window.addEventListener('scroll', function () { $top.classList.toggle('show', window.scrollY > 400); }, { passive: true });
+
   paintChips();
   run();
 
   // offline status + service worker
   var $st = document.getElementById('status');
-  function net() { $st.textContent = navigator.onLine ? '● online' : '● offline'; $st.className = navigator.onLine ? 'on' : 'off'; }
+  function net() { $st.textContent = navigator.onLine ? 'Online' : 'Offline'; $st.className = navigator.onLine ? 'on' : 'off'; }
   window.addEventListener('online', net); window.addEventListener('offline', net); net();
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('sw.js').then(function () {
-      document.getElementById('ready').textContent = '✓ saved for offline use';
+      document.getElementById('ready').textContent = 'Saved offline ·';
     }).catch(function () {});
   }
   window.__search = search; // for testing

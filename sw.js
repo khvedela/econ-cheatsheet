@@ -1,5 +1,5 @@
 // Offline-first service worker: everything is precached on first visit.
-const CACHE = 'econ-cheat-v2';
+const CACHE = 'econ-cheat-v3';
 const FILES = ['./', './index.html', './app.js', './data1.js', './data2.js', './data3.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {

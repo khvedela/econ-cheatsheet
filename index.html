@@ -2,76 +2,107 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Econ Cheatsheet</title>
 <meta name="description" content="Offline searchable cheatsheet: financial literacy, money, financial crises">
-<meta name="theme-color" content="#1f4e79">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Econ Cheat">
 <style>
-:root{--bg:#f5f6f8;--card:#fff;--fg:#1b1f24;--mut:#5d6671;--line:#dde1e6;--acc:#1f4e79;--mark:#ffe58a;--chip:#e8edf3}
-@media (prefers-color-scheme:dark){:root{--bg:#111418;--card:#1b2027;--fg:#e6e9ed;--mut:#9aa4af;--line:#2c333c;--acc:#7fb2e5;--mark:#806a00;--chip:#252c35}}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 16px 8px;border-bottom:1px solid var(--line)}
-.row{display:flex;gap:8px;align-items:center;max-width:860px;margin:0 auto}
-.title{font-weight:700;font-size:15px;color:var(--acc);flex:1}
-#status{font-size:12px}#status.on{color:#2e9b4f}#status.off{color:#d08a00}
-#ready{font-size:12px;color:var(--mut)}
-.search{position:relative;flex:1}
-#q{width:100%;font-size:17px;padding:12px 40px 12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);outline:none}
-#q:focus{border-color:var(--acc)}
-#clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--mut);font-size:20px;padding:6px 8px;cursor:pointer}
-#expand{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:11px 10px;font-size:13px;cursor:pointer;white-space:nowrap}
-#chips{display:flex;gap:6px;overflow-x:auto;max-width:860px;margin:8px auto 0;padding-bottom:2px;scrollbar-width:none}
-#chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:0;background:var(--chip);color:var(--fg);padding:6px 11px;border-radius:999px;font-size:13px;cursor:pointer}
-.chip.on{background:var(--acc);color:#fff}
-@media (prefers-color-scheme:dark){.chip.on{color:#0d1117}}
-main{max-width:860px;margin:0 auto;padding:10px 16px 60px}
-#info{color:var(--mut);font-size:13px;margin:4px 2px 10px}
-h3.group{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:18px 2px 6px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 8px;overflow:hidden}
-.card header{display:flex;gap:8px;align-items:baseline;padding:11px 12px;cursor:pointer;flex-wrap:wrap}
-.card h2{font-size:15.5px;margin:0;flex:1 1 200px;line-height:1.35}
-.badge{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;color:#fff;flex:none}
-.b-C0{background:#6b7280}.b-C1{background:#2563eb}.b-C2{background:#059669}.b-C3{background:#dc2626}.b-X{background:#9333ea}.b-S{background:#d97706}.b-G{background:#0891b2}
-.pg{font-size:11px;color:var(--mut);flex:none}
-.chev{color:var(--mut);transition:transform .15s;flex:none}
-.card.open .chev{transform:rotate(180deg)}
-.body{display:none;padding:0 14px 12px;border-top:1px solid var(--line)}
+/* Apple HIG: system font, grouped lists, system colors, 44pt targets */
+:root{
+  --bg:#f2f2f7;--card:#fff;--fg:#000;--fg2:#3c3c43;--mut:#6e6e73;--sep:rgba(60,60,67,.18);
+  --blue:#007aff;--green:#34c759;--red:#ff3b30;--purple:#af52de;--orange:#ff9500;--teal:#30b0c7;--gray:#8e8e93;--yellow:#ffd60a;
+  --mark:#fff3a3;--fill:rgba(118,118,128,.12);--bar:rgba(249,249,249,.94);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#000;--card:#1c1c1e;--fg:#fff;--fg2:#ebebf5;--mut:#8e8e93;--sep:rgba(84,84,88,.6);
+  --blue:#0a84ff;--green:#30d158;--red:#ff453a;--purple:#bf5af2;--orange:#ff9f0a;--teal:#40c8e0;
+  --mark:#5c4a00;--fill:rgba(118,118,128,.24);--bar:rgba(29,29,31,.94);
+}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:19px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+main{max-width:720px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px 0}
+.hdr{display:flex;justify-content:space-between;align-items:baseline;padding:6px 4px 10px}
+.hdr h1{font-size:34px;font-weight:700;letter-spacing:-.4px;margin:0}
+.hdr small{font-size:15px;color:var(--mut);font-weight:500}
+#status.off{color:var(--orange)}#status.on{color:var(--green)}
+#info{color:var(--mut);font-size:15px;font-weight:500;margin:2px 4px 10px}
+h3.group{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:22px 16px 8px}
+
+/* cards = inset grouped rows */
+.card{background:var(--card);border-radius:16px;margin:0 0 10px;overflow:hidden;box-shadow:0 0 0 .5px var(--sep)}
+.card header{display:flex;gap:12px;align-items:center;padding:14px 16px;min-height:60px;cursor:pointer;user-select:none}
+.card h2{font-size:19px;font-weight:600;margin:0;flex:1;line-height:1.3;letter-spacing:-.2px}
+.card.open h2{font-size:21px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.d-C0{background:var(--gray)}.d-C1{background:var(--blue)}.d-C2{background:var(--green)}.d-C3{background:var(--red)}.d-X{background:var(--purple)}.d-S{background:var(--orange)}.d-G{background:var(--teal)}
+.pg{font-size:13px;color:var(--mut);flex:none;font-weight:500}
+.chev{color:var(--mut);font-size:17px;flex:none;transition:transform .15s}
+.card.open .chev{transform:rotate(90deg)}
+.body{display:none;padding:2px 16px 16px;border-top:.5px solid var(--sep);font-size:19px;color:var(--fg)}
 .card.open .body{display:block}
-.body p,.body ul,.body ol{margin:10px 0}
-.body ul,.body ol{padding-left:20px}
-.body li{margin:3px 0}
-.body table{border-collapse:collapse;font-size:14px;margin:10px 0;display:block;overflow-x:auto}
-.body th,.body td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
-.body th{background:var(--chip)}
-mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
-footer{text-align:center;color:var(--mut);font-size:12px;padding:20px}
+.body p,.body ul,.body ol{margin:12px 0}
+.body ul,.body ol{padding-left:22px}
+.body li{margin:6px 0}
+.body li::marker{color:var(--mut)}
+.body b{font-weight:700}
+.body i{color:var(--fg2)}
+.body table{border-collapse:collapse;font-size:16px;margin:12px 0;display:block;overflow-x:auto;border-radius:10px}
+.body th,.body td{border:.5px solid var(--sep);padding:7px 10px;text-align:left;vertical-align:top}
+.body th{background:var(--fill);font-weight:600}
+mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 2px;font-weight:700}
+
+/* bottom bar: thumb reach */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--bar);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  border-top:.5px solid var(--sep);padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
+.bar .in{max-width:720px;margin:0 auto}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;background:var(--fill);color:var(--blue);min-height:40px;padding:8px 16px;border-radius:999px;font:600 16px -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer}
+.chip.on{background:var(--blue);color:#fff}
+.row{display:flex;gap:10px;align-items:center}
+.search{position:relative;flex:1}
+.search:before{content:"";position:absolute;left:14px;top:50%;width:16px;height:16px;transform:translateY(-55%);
+  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='8' cy='8' r='6.5' fill='none' stroke='%238e8e93' stroke-width='2'/%3E%3Cpath d='M13 13l5 5' stroke='%238e8e93' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+#q{width:100%;min-height:50px;font:19px -apple-system,BlinkMacSystemFont,sans-serif;padding:12px 44px 12px 40px;border:0;border-radius:14px;
+  background:var(--fill);color:var(--fg);outline:none;-webkit-appearance:none;appearance:none}
+#q::placeholder{color:var(--mut)}
+#q::-webkit-search-cancel-button{display:none}
+#clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--mut);font-size:30px;line-height:1;min-width:44px;min-height:44px;cursor:pointer}
+#expand{border:0;background:var(--fill);color:var(--blue);border-radius:14px;min-height:50px;min-width:50px;padding:0 14px;font:600 16px -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;white-space:nowrap}
+#top{position:fixed;right:16px;bottom:calc(132px + env(safe-area-inset-bottom));z-index:8;display:none;border:0;background:var(--card);color:var(--blue);
+  width:48px;height:48px;border-radius:50%;font-size:22px;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
+#top.show{display:block}
 </style>
 </head>
 <body>
-<div class="top">
-  <div class="row"><span class="title">📚 Econ Cheatsheet — CEI II</span><span id="ready"></span><span id="status"></span></div>
-  <div class="row" style="margin-top:8px">
-    <div class="search">
-      <input id="q" type="search" placeholder="Type a word or question… (e.g. moral hazard, M=kPY, 1929)" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
-      <button id="clear" aria-label="Clear">×</button>
-    </div>
-    <button id="expand" title="Open / close all">⇕ all</button>
-  </div>
-  <div id="chips"></div>
-</div>
 <main>
+  <div class="hdr"><h1>Cheatsheet</h1><small><span id="ready"></span> <span id="status"></span></small></div>
   <div id="info"></div>
   <div id="results"></div>
 </main>
-<footer>Ch.1 Financial literacy · Ch.2 Money · Ch.3 Financial crises · "Extra" = beyond slides (presentation topics). Press / to search.</footer>
+<button id="top" aria-label="Back to top">↑</button>
+<div class="bar"><div class="in">
+  <div id="chips"></div>
+  <div class="row">
+    <div class="search">
+      <input id="q" type="search" placeholder="Search (moral hazard, M=kPY, 1929…)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+      <button id="clear" aria-label="Clear">×</button>
+    </div>
+    <button id="expand" title="Open / close all">All ⇕</button>
+  </div>
+</div></div>
 <script src="data1.js"></script>
 <script src="data2.js"></script>
 <script src="data3.js"></script>
